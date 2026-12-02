@@ -1,0 +1,61 @@
+ACTIVITY 2
+
+class MaxHeap:
+    def __init__(self):
+        self.heap = []
+
+    def insert(self, value):
+        self.heap.append(value)
+        i = len(self.heap) - 1
+
+        while i > 0:
+            parent = (i - 1) // 2
+
+            if self.heap[i] > self.heap[parent]:
+                self.heap[i], self.heap[parent] = self.heap[parent], self.heap[i]
+                i = parent
+            else:
+                break
+
+    def extract(self):
+        if len(self.heap) == 0:
+            return None
+
+        maximum = self.heap[0]
+        last = self.heap.pop()
+
+        if len(self.heap) > 0:
+            self.heap[0] = last
+            self.heapify(0)
+
+        return maximum
+
+    def heapify(self, i):
+        largest = i
+        left = 2 * i + 1
+        right = 2 * i + 2
+
+        if left < len(self.heap) and self.heap[left] > self.heap[largest]:
+            largest = left
+
+        if right < len(self.heap) and self.heap[right] > self.heap[largest]:
+            largest = right
+
+        if largest != i:
+            self.heap[i], self.heap[largest] = self.heap[largest], self.heap[i]
+            self.heapify(largest)
+
+
+# Main Program
+h = MaxHeap()
+
+numbers = [5, 9, 11, 14, 19, 17, 18, 13]
+
+for n in numbers:
+    h.insert(n)
+
+print("Max-Heap:", h.heap)
+print("Extracted values:")
+
+while h.heap:
+    print(h.extract(), end=" ")
