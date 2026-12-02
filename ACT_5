@@ -1,0 +1,38 @@
+import heapq
+
+def mergeKArrays(arrays):
+    heap = []
+    result = []
+
+    # Insert first element of each array
+    for i in range(len(arrays)):
+        if len(arrays[i]) > 0:
+            heapq.heappush(heap, (arrays[i][0], i, 0))
+
+    while heap:
+        value, arrayIndex, elementIndex = heapq.heappop(heap)
+
+        result.append(value)
+
+        nextIndex = elementIndex + 1
+
+        if nextIndex < len(arrays[arrayIndex]):
+            nextValue = arrays[arrayIndex][nextIndex]
+
+            heapq.heappush(
+                heap,
+                (nextValue, arrayIndex, nextIndex)
+            )
+
+    return result
+
+
+# Main Program
+arrays = [
+    [1, 4, 7],
+    [2, 5, 8, 10],
+    [3, 6, 9]
+]
+
+print("Original Arrays:", arrays)
+print("Merged Array:", mergeKArrays(arrays))
