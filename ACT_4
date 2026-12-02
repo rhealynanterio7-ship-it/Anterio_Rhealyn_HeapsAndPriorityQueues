@@ -1,0 +1,27 @@
+import heapq
+
+def kthLargest(numbers, k):
+    if k < 1 or k > len(numbers):
+        return None
+
+    heap = []
+
+    for n in numbers:
+        heapq.heappush(heap, n)
+
+        if len(heap) > k:
+            heapq.heappop(heap)
+
+    return heap[0]
+
+
+# Main Program
+numbers = [3, 2, 1, 5, 6, 4]
+k = 2
+
+print("Numbers:", numbers)
+print("K:", k)
+print("Kth Largest:", kthLargest(numbers, k))
+
+# Verify using sorting
+print("Verification:", sorted(numbers, reverse=True)[k - 1])
